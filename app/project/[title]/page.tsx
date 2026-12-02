@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import { useParams } from "next/navigation";
 import { TracingBeam } from "@/app/components/ui/tracing-beam";
 import Image from "next/image";
@@ -34,13 +34,14 @@ const ofcprojects = [
       "Calendly",
       "AI Tools: V0",
       "Lovable Cursor",
-    "Deployment : Azure"
+      "Deployment : Azure",
     ],
   },
   {
     projectId: 2,
     Title: "Fintrack CRM",
-    description:"Fintrack is an all-in-one platform for buying, renting, and managing properties in Australia. It combines property search and Customer Relationship Management (CRM) functionalities to offer a holistic solution. Key Features: Property Search: User-friendly interface for browsing properties based on location and price.",
+    description:
+      "Fintrack is an all-in-one platform for buying, renting, and managing properties in Australia. It combines property search and Customer Relationship Management (CRM) functionalities to offer a holistic solution. Key Features: Property Search: User-friendly interface for browsing properties based on location and price.",
     keyFeatures: [
       "Customer onboarding and comprehensive profile management",
       "Secure data handling with industry-standard encryption",
@@ -50,29 +51,43 @@ const ofcprojects = [
       "Role-based access control to ensure data security",
       "Automated reporting, documentation, and compliance support",
       "Mobile-responsive interface for on-the-go and field operations",
-    ]
-    ,
-
+    ],
     img: "/images/fintrack.png",
     view: "https://software.fintrack.com.au/factfind",
-    techStack: ["React", "Redux", "TypeScript", "Tailwind CSS", ".Net", "MYSQL", "Deployment : Azure"],
+    techStack: [
+      "React",
+      "Redux",
+      "TypeScript",
+      "Tailwind CSS",
+      ".Net",
+      "MYSQL",
+      "Deployment : Azure",
+    ],
   },
-   {
+  {
     projectId: 3,
     Title: "WTF Giveaways",
     description:
-      "WTF Giveaways is an online competition platform where users can browse live giveaways, purchase entries and take part in prize draws. The website offers a fast, secure and engaging experience across mobile and desktop.",
+      "WTF Giveaways is an online competition platform where users can browse live giveaways, purchase entries and take part in prize draws. It includes an AI assistant built on a Retrieval-Augmented Generation (RAG) pipeline, which answers user questions accurately from the platform's own content.",
     keyFeatures: [
       "Browse live giveaways with clear prize details and entry information",
-      "Simple, secure entry purchase and checkout flow",
-      "User accounts with entry history and order tracking",
+      "Simple, secure entry purchase and checkout flow with DNA Payments",
+      "AI assistant powered by Retrieval-Augmented Generation (RAG) for accurate, context-aware answers",
+      "Semantic search over platform content using the Qdrant vector database",
+      "Natural, reliable responses generated with the Claude API",
       "Responsive, mobile-first interface for all screen sizes",
       "Fast page loads and SEO-friendly structure",
-      "Clean, engaging UI with smooth interactions",
     ],
     img: "/images/wtf.png",
     view: "https://www.wtf-giveaways.co.uk",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Payment Gateway:DNA ", "Deployment : Azure"],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Payment Gateway : DNA",
+      "Deployment : Azure",
+    ],
   },
   {
     projectId: 4,
@@ -88,15 +103,15 @@ const ofcprojects = [
       "24/7 customer assistance and support",
       "Multi-language experience for global users",
     ],
-
-
-
-
-
-
     img: "/images/fabcap.png",
     view: "https://www.fabcap.co.uk/",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Deployment : Azure"],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Deployment : Azure",
+    ],
   },
   {
     projectId: 5,
@@ -108,27 +123,30 @@ const ofcprojects = [
       "SEO-friendly structure for better visibility",
       "Modern UI with smooth animations",
       "Fast loading times and optimized performance",
-
       "Easy navigation and user-friendly interface",
       "Contact form with validation",
       "Integration with social media platforms",
     ],
-
-
-
-
-
     img: "/images/anthem.png",
     view: "https://antheminfotech.com/",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS","Qdrant", "Claude API", "RAG", "Deployment : File Zilla"],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Qdrant",
+      "Claude API",
+      "RAG",
+      "Deployment : FileZilla (FTP)",
+    ],
   },
 ];
 
-export default function ProjectDetailsPage() {
+function ProjectDetails() {
   const params = useParams();
 
   // decode URL-encoded title
-  const decodedTitle = decodeURIComponent(params.title as string);
+  const decodedTitle = decodeURIComponent((params.title as string) ?? "");
 
   // find matching project
   const project = ofcprojects.find(
@@ -159,9 +177,7 @@ export default function ProjectDetailsPage() {
         />
 
         {/* Description */}
-        <p className="text-gray-300 text-lg">
-          {project.description}
-        </p>
+        <p className="text-gray-300 text-lg">{project.description}</p>
 
         {/* Tech Stack */}
         <div>
@@ -181,7 +197,7 @@ export default function ProjectDetailsPage() {
         {/* Key Features */}
         {project.keyFeatures && (
           <div>
-            <h2 className="text-xl font-semibold ">Highlights</h2>
+            <h2 className="text-xl font-semibold">Highlights</h2>
             <ul className="list-disc list-inside space-y-2 text-gray-300">
               {project.keyFeatures.map((feature, index) => (
                 <li key={index}>{feature}</li>
@@ -191,17 +207,29 @@ export default function ProjectDetailsPage() {
         )}
 
         {/* Links */}
-        <div className="flex gap-4 pb-2">
-          <a
-            href={project.view}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2 rounded-md bg-white text-black font-medium"
-          >
-            Live Demo
-          </a>
-        </div>
+        {project.view && (
+          <div className="flex gap-4 pb-2">
+            <a
+              href={project.view}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2 rounded-md bg-white text-black font-medium"
+            >
+              Live Demo
+            </a>
+          </div>
+        )}
       </div>
     </TracingBeam>
+  );
+}
+
+export default function ProjectDetailsPage() {
+  return (
+    <Suspense
+      fallback={<div className="text-center py-20 text-xl">Loading...</div>}
+    >
+      <ProjectDetails />
+    </Suspense>
   );
 }
