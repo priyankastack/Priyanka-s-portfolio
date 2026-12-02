@@ -1,5 +1,5 @@
 "use client"
-import { ContainerScroll } from "@/components/ui/container-scroll-animation"
+import { ContainerScroll } from "@/app/components/ui/container-scroll-animation"
 import Image from "next/image"
 
 export default function HeroScrollDemo() {
