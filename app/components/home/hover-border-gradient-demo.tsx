@@ -8,7 +8,7 @@ export default function HoverBorderGradientDemo() {
     <div className="">
       <Link
         href={
-          "https://drive.google.com/file/d/1fRgXGydH8MGWT-CjwSKZxMd2wl8bwYGY/view?usp=sharing"
+          "https://drive.google.com/file/d/1sfg3fOzRTfv55chukRqJS-xuORAkaSyV/view?usp=sharing"
         }
       >
         <HoverBorderGradient
